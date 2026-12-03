@@ -1,0 +1,53 @@
+/* Store pages: extra styles on top of the main site's styles.css */
+.crumbs { font-size: .9rem; color: var(--muted); margin: 26px 0 10px; }
+.crumbs a { color: var(--muted); }
+.gp-head { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap: 32px; align-items: start; padding-bottom: 50px; }
+@media (max-width: 900px) { .gp-head { grid-template-columns: minmax(0,1fr); } }
+.gp-media video { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: #000; display: block; }
+.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin-top: 10px; }
+.thumbs img { border-radius: 8px; border: 1px solid var(--line); aspect-ratio: 16/9; object-fit: cover; width: 100%; cursor: zoom-in; }
+.buybox { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; position: sticky; top: 84px; }
+.buybox h1 { font-size: clamp(2.4rem, 5vw, 3.4rem); margin-bottom: .2em; }
+.buybox .short { color: var(--muted); margin: 0 0 18px; }
+.price { font-family: "Bebas Neue", sans-serif; font-size: 2.6rem; line-height: 1; margin: 6px 0 14px; }
+.price small { font-family: Inter, sans-serif; font-size: .9rem; color: var(--muted); margin-left: 8px; }
+.buybox .btn { width: 100%; text-align: center; font-size: 1.1rem; cursor: pointer; }
+.buybox .fine { font-size: .82rem; color: var(--muted); margin: 12px 0 0; }
+.meta { display: grid; grid-template-columns: 110px 1fr; gap: 6px 14px; font-size: .92rem; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.meta dt { color: var(--muted); }
+.meta dd { margin: 0; }
+.stars { color: var(--gold); letter-spacing: 2px; }
+.gp-body { display: grid; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); gap: 32px; }
+@media (max-width: 900px) { .gp-body { grid-template-columns: minmax(0,1fr); } }
+.gp-body p, .gp-body li { color: var(--muted); }
+.req { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; font-size: .92rem; }
+.req h3 { font-size: 1.5rem; }
+.req ul { padding-left: 1.1em; margin: 0; }
+/* reviews */
+.rv-summary { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; }
+.rv-summary .big { font-family: "Bebas Neue", sans-serif; font-size: 2.6rem; }
+.review { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; }
+.review .who { font-weight: 700; }
+.review .badge { font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: #1a1208; background: var(--gold); border-radius: 999px; padding: 2px 8px; margin-left: 8px; }
+.review .when { color: var(--muted); font-size: .85rem; margin-left: 8px; }
+.review p { margin: 8px 0 0; color: var(--text); white-space: pre-line; }
+.rv-form { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-top: 18px; }
+.rv-form textarea { width: 100%; min-height: 110px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: inherit; }
+.rv-form select { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: inherit; }
+.rv-note { color: var(--muted); font-size: .9rem; }
+.lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.88); display: none; align-items: center; justify-content: center; z-index: 50; cursor: zoom-out; }
+.lightbox.on { display: flex; }
+.lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 8px; }
+/* store index */
+.store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: var(--text); display: flex; flex-direction: column; }
+.card img { aspect-ratio: 16/9; object-fit: cover; width: 100%; }
+.card .in { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.card h3 { font-size: 1.8rem; margin: 0; }
+.card p { color: var(--muted); margin: 0; font-size: .95rem; flex: 1; }
+.card .row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.card .p { font-family: "Bebas Neue", sans-serif; font-size: 1.6rem; }
+[hidden] { display: none !important; }
+.card .tag { align-self: flex-start; }
+#reviews { margin-top: 40px; }
+@media (max-width: 900px) { .buybox { position: static; } }

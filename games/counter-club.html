@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">  <!-- TEST PAGE: remove when the store opens -->
+  <title>Counter Club | Mylo Mane Games</title>
+  <meta name="description" content="Counter Club: a pixel-art arcade boxing game about reading your opponent. Buy it DRM-free from Mylo Mane Games.">
+  <meta property="og:title" content="Counter Club">
+  <meta property="og:image" content="https://mylomanegames.com/img/cc-trailer-poster.jpg">
+  <link rel="icon" href="../img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="store.css">
+  <!--
+    GAME PAGE TEMPLATE. To make a new game page, copy this file to games/<slug>.html and change:
+      1. the config block below (slug, itch.io user/game, itch game id, price)
+      2. title, meta tags, trailer, screenshots, text, details and requirements
+    Until "itchGame" is filled in, the buy box shows "Coming soon" and a notify button instead of Buy.
+  -->
+  <script type="application/json" id="game-config">
+  {
+    "slug": "counter-club",
+    "itchUser": "",
+    "itchGame": "",
+    "itchGameId": "",
+    "price": "$14.99",
+    "reviewsApi": ""
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="../index.html"><img src="../img/icon.png" alt="">Mylo Mane Games</a>
+      <nav>
+        <a href="../store.html">Store</a>
+        <a class="opt" href="../index.html#games">All games</a>
+        <a href="#join">Newsletter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="crumbs"><a href="../store.html">Store</a> / Counter Club</div>
+
+    <div class="gp-head">
+      <div class="gp-media">
+        <video controls preload="metadata" playsinline poster="../img/cc-trailer-poster.jpg">
+          <source src="../video/counter-club-trailer.mp4?v=2" type="video/mp4">
+        </video>
+        <div class="thumbs">
+          <img src="../img/cc-shot-1.jpg" alt="A title fight under the lights">
+          <img src="../img/cc-shot-2.jpg" alt="The Flamingo Kid at the Bronze Brawlers Pro Tour">
+          <img src="../img/cc-1.jpg" alt="The Rookie lands a counter on Henri Duval">
+          <img src="../img/cc-2.jpg" alt="Landing a counter on Sir Reginald Uppercut">
+        </div>
+      </div>
+
+      <aside class="buybox">
+        <span class="tag">DRM-free · Windows</span>
+        <h1>Counter Club</h1>
+        <p class="short">A pixel-art arcade boxing game about reading your opponent. Watch for the tell, slip the punch, and make them pay with a counter.</p>
+        <div class="price" id="price">$14.99<small>USD</small></div>
+        <button class="btn primary" id="buy">Buy now</button>
+        <p class="fine" id="buy-fine">Secure checkout by itch.io. You get the download right away, plus every update for free.</p>
+        <dl class="meta">
+          <dt>Reviews</dt><dd id="meta-reviews">No reviews yet</dd>
+          <dt>Genre</dt><dd>Arcade boxing</dd>
+          <dt>Players</dt><dd>1</dd>
+          <dt>Platform</dt><dd>Windows</dd>
+          <dt>Controls</dt><dd>Keyboard or gamepad</dd>
+          <dt>Developer</dt><dd>Mylo Mane Games</dd>
+        </dl>
+      </aside>
+    </div>
+
+    <div class="gp-body">
+      <section style="padding-top:0">
+        <h2>About the game</h2>
+        <p>Every opponent in Counter Club has a tell. A twitch of the shoulder, a wink, a puff of the cheeks. Learn it, slip the punch at the last second, and land the counter that sends them to the canvas.</p>
+        <ul>
+          <li>A 22-fight career, from rookie to champion, with 4 belts to win</li>
+          <li>Over-the-top opponents with their own tells and special moves</li>
+          <li>A rival who keeps getting stronger</li>
+          <li>Training mini-games between fights</li>
+        </ul>
+
+        <div id="reviews">
+          <h2>Player reviews</h2>
+          <div class="rv-summary"><span class="big" id="rv-avg">–</span><span class="stars" id="rv-stars"></span><span class="rv-note" id="rv-count">Only people who bought the game can review it.</span></div>
+          <div id="rv-list"></div>
+          <div class="rv-form" id="rv-form">
+            <p class="rv-note" id="rv-status">Bought the game? Log in with your itch.io account to leave a review.</p>
+            <button class="btn ghost" id="rv-login">Log in with itch.io</button>
+            <form id="rv-write" hidden>
+              <p><label>Your rating
+                <select id="rv-rating"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select>
+              </label></p>
+              <textarea id="rv-text" maxlength="2000" placeholder="What did you think?" required></textarea>
+              <p><button class="btn primary" type="submit">Post review</button></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <aside>
+        <div class="req">
+          <h3>System requirements</h3>
+          <ul>
+            <li>Windows 10 or 11, 64-bit</li>
+            <li>4 GB RAM</li>
+            <li>Any graphics card from the last 10 years</li>
+            <li>500 MB free space</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <section id="join" class="join alt">
+    <div class="wrap">
+      <h2>Get the next one first</h2>
+      <p class="lead" style="margin:0 auto">One email when a new game goes on sale. No spam, ever.</p>
+      <!-- NEWSLETTER: paste the MailerLite embedded form here once Myles makes the account -->
+      <p style="margin-top:24px"><a class="btn primary" href="../index.html#join">Join the email list</a></p>
+    </div>
+  </section>
+
+  <div class="lightbox" id="lightbox"><img alt=""></div>
+  <script src="store.js"></script>
+</body>
+</html>
