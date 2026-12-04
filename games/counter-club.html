@@ -42,20 +42,42 @@
     </div>
   </header>
 
+  <div class="gp-hero" style="--hero:url('../img/cc-trailer-poster.jpg')">
   <main class="wrap">
     <div class="crumbs"><a href="../store.html">Store</a> / Counter Club</div>
 
     <div class="gp-head">
       <div class="gp-media">
-        <video controls preload="metadata" playsinline poster="../img/cc-trailer-poster.jpg">
-          <source src="../video/counter-club-trailer.mp4?v=2" type="video/mp4">
-        </video>
-        <div class="thumbs">
-          <img src="../img/cc-shot-1.jpg" alt="A title fight under the lights">
-          <img src="../img/cc-shot-2.jpg" alt="The Flamingo Kid at the Bronze Brawlers Pro Tour">
-          <img src="../img/cc-1.jpg" alt="The Rookie lands a counter on Henri Duval">
-          <img src="../img/cc-2.jpg" alt="Landing a counter on Sir Reginald Uppercut">
+        <!-- MEDIA CAROUSEL: first item is the trailer, the rest are screenshots. Thumbnails sit in one row.
+             Left/right on a gamepad D-pad or stick, the arrow keys, swipe, or the arrow buttons move through it. -->
+        <div class="stage" id="stage" tabindex="0" aria-roledescription="carousel" aria-label="Trailer and screenshots">
+          <div class="track" id="track">
+            <div class="slide"><video controls preload="metadata" playsinline poster="../img/cc-trailer-poster.jpg"><source src="../video/counter-club-trailer.mp4?v=2" type="video/mp4"></video></div>
+            <div class="slide"><img data-src="../img/cc/duval.jpg" alt="Countering Henri Duval at the Rusty Bucket"></div>
+            <div class="slide"><img data-src="../img/cc/tina.jpg" alt="Tiki Tina Thunderbuns winds up her Flying Butt Smash"></div>
+            <div class="slide"><img data-src="../img/cc/yeti.jpg" alt="Yeti Spaghetti leaves an opening at the Gilded Palace"></div>
+            <div class="slide"><img data-src="../img/cc/flamingo.jpg" alt="The Flamingo Kid on the boardwalk"></div>
+            <div class="slide"><img data-src="../img/cc-shot-1.jpg" alt="A title fight under the lights"></div>
+            <div class="slide"><img data-src="../img/cc/kazoo.jpg" alt="Story mode title fight against Captain Kazoo"></div>
+            <div class="slide"><img data-src="../img/cc/mime.jpg" alt="The Mime springs off his invisible wall"></div>
+            <div class="slide"><img data-src="../img/cc/roadwork.jpg" alt="Roadwork training with Coach Gus"></div>
+          </div>
+          <button class="nav-arrow prev" id="prev" aria-label="Previous">&#8249;</button>
+          <button class="nav-arrow next" id="next" aria-label="Next">&#8250;</button>
+          <span class="count" id="count">1 / 9</span>
         </div>
+        <div class="strip" id="strip">
+          <button class="th vid" aria-label="Trailer"><img src="../img/cc/cc-trailer-poster-t.jpg" alt=""><span class="play">&#9654;</span></button>
+          <button class="th"><img src="../img/cc/duval-t.jpg" alt=""></button>
+          <button class="th"><img src="../img/cc/tina-t.jpg" alt=""></button>
+          <button class="th"><img src="../img/cc/yeti-t.jpg" alt=""></button>
+          <button class="th"><img src="../img/cc/flamingo-t.jpg" alt=""></button>
+          <button class="th"><img src="../img/cc/cc-shot-1-t.jpg" alt=""></button>
+          <button class="th"><img src="../img/cc/kazoo-t.jpg" alt=""></button>
+          <button class="th"><img src="../img/cc/mime-t.jpg" alt=""></button>
+          <button class="th"><img src="../img/cc/roadwork-t.jpg" alt=""></button>
+        </div>
+        <p class="hint"><span class="pad">&#10010;</span> D-pad, arrow keys or swipe to browse</p>
       </div>
 
       <aside class="buybox">
@@ -75,16 +97,39 @@
         </dl>
       </aside>
     </div>
+  </main>
+  </div>
+
+  <div class="slogan"><div class="wrap">Read the tell. <span>Slip the punch.</span> Land the counter.</div></div>
+
+  <main class="wrap">
+    <section class="feats">
+      <article class="feat"><img src="../img/cc/duval.jpg" alt="" loading="lazy"><div class="in"><h3>Timing beats mashing</h3><p>Every rival has a tell. Spot it, slip at the last second, and punish the opening before it closes.</p></div></article>
+      <article class="feat"><img src="../img/cc/kazoo.jpg" alt="" loading="lazy"><div class="in"><h3>A 22-fight career</h3><p>Start at the Rusty Bucket and fight across four circuits to the World Crown, with 4 belts to win.</p></div></article>
+      <article class="feat"><img src="../img/cc/tina.jpg" alt="" loading="lazy"><div class="in"><h3>Outrageous rivals</h3><p>Butt smashes, hat tricks, invisible walls, and a rival named Brutus who keeps coming back stronger.</p></div></article>
+      <article class="feat"><img src="../img/cc/roadwork.jpg" alt="" loading="lazy"><div class="in"><h3>Train between bouts</h3><p>Roadwork, Speed Bag and Jump Rope with Coach Gus power you up for fight night.</p></div></article>
+    </section>
 
     <div class="gp-body">
-      <section style="padding-top:0">
+      <section>
         <h2>About the game</h2>
-        <p>Every opponent in Counter Club has a tell. A twitch of the shoulder, a wink, a puff of the cheeks. Learn it, slip the punch at the last second, and land the counter that sends them to the canvas.</p>
+        <p>Counter Club is a pixel-art arcade boxing game where timing beats button-mashing. A twitch of the shoulder, a wink, a puff of the cheeks: learn each rival's tell and land the counter that sends them to the canvas.</p>
+        <h3 class="sub">The rivals</h3>
+        <ul class="rivals">
+          <li><b>Henri Duval</b> "Le Metronome", who punches like clockwork</li>
+          <li><b>Tiki Tina Thunderbuns</b> and her Flying Butt Smash</li>
+          <li><b>Yeti Spaghetti</b>, the Mountain Noodle</li>
+          <li><b>El Gallo Grande</b>, the Rooster Luchador</li>
+          <li><b>The Flamingo Kid</b>, the One-Leg Wonder</li>
+          <li><b>Se&ntilde;or Sombrero</b> and his Hat Trick</li>
+          <li><b>The Mime</b>, who fights inside an invisible box</li>
+        </ul>
+        <h3 class="sub">More than fights</h3>
         <ul>
-          <li>A 22-fight career, from rookie to champion, with 4 belts to win</li>
-          <li>Over-the-top opponents with their own tells and special moves</li>
-          <li>A rival who keeps getting stronger</li>
-          <li>Training mini-games between fights</li>
+          <li>Shadow Spar your next rival to learn their moves before fight night</li>
+          <li>Time Attack, Gauntlet and a Rematch Circuit after you take the crown</li>
+          <li>An in-game arcade of retro high-score cabinets, plus achievements</li>
+          <li>A comic-style story mode with its own story for each of the three boxers</li>
         </ul>
 
         <div id="reviews">
@@ -106,15 +151,25 @@
       </section>
 
       <aside>
+        <section>
         <div class="req">
           <h3>System requirements</h3>
           <ul>
             <li>Windows 10 or 11, 64-bit</li>
             <li>4 GB RAM</li>
             <li>Any graphics card from the last 10 years</li>
-            <li>500 MB free space</li>
+            <li>2 GB free space</li>
           </ul>
         </div>
+        <div class="req">
+          <h3>What you get</h3>
+          <ul>
+            <li>DRM-free Windows download</li>
+            <li>Every future update, free</li>
+            <li>Plays with keyboard or any gamepad</li>
+          </ul>
+        </div>
+        </section>
       </aside>
     </div>
   </main>
@@ -128,7 +183,7 @@
     </div>
   </section>
 
-  <div class="lightbox" id="lightbox"><img alt=""></div>
+  <div class="lightbox" id="lightbox"><button class="nav-arrow prev" id="lb-prev" aria-label="Previous">&#8249;</button><img alt=""><button class="nav-arrow next" id="lb-next" aria-label="Next">&#8250;</button></div>
   <script src="store.js"></script>
 </body>
 </html>
