@@ -37,7 +37,6 @@
       <nav>
         <a href="../store.html">Store</a>
         <a class="opt" href="../index.html#games">All games</a>
-        <a href="#join">Newsletter</a>
       </nav>
     </div>
   </header>
@@ -81,12 +80,13 @@
       </div>
 
       <aside class="buybox">
-        <span class="tag">DRM-free · Windows</span>
+        <span class="tag">Coming soon · Windows</span>
         <h1>Counter Club</h1>
         <p class="short">A pixel-art arcade boxing game about reading your opponent. Watch for the tell, slip the punch, and make them pay with a counter.</p>
         <div class="price" id="price">$14.99<small>USD</small></div>
         <button class="btn primary" id="buy">Buy now</button>
-        <p class="fine" id="buy-fine">Secure checkout by itch.io. You get the download right away, plus every update for free.</p>
+        <button class="btn primary wish" id="wish" data-wishlist="counter-club" data-off="Wishlist now" data-on="On your wishlist" aria-pressed="false"><span class="heart">&#9829;</span><span class="wl-label">Wishlist now</span></button>
+        <p class="fine" id="buy-fine">Not out yet. Wishlist it and we'll email you once, on launch day. When it's on sale: secure checkout by itch.io, instant download, every update free.</p>
         <dl class="meta">
           <dt>Reviews</dt><dd id="meta-reviews">No reviews yet</dd>
           <dt>Genre</dt><dd>Arcade boxing</dd>
@@ -137,8 +137,9 @@
           <div class="rv-summary"><span class="big" id="rv-avg">–</span><span class="stars" id="rv-stars"></span><span class="rv-note" id="rv-count">Only people who bought the game can review it.</span></div>
           <div id="rv-list"></div>
           <div class="rv-form" id="rv-form">
-            <p class="rv-note" id="rv-status">Bought the game? Log in with your itch.io account to leave a review.</p>
-            <button class="btn ghost" id="rv-login">Log in with itch.io</button>
+            <p class="rv-note" id="rv-status">Bought the game? Sign in to leave a review.</p>
+            <button class="btn ghost" id="rv-login">Sign in to review</button>
+            <button class="btn ghost" id="rv-link" hidden>Link my itch.io account</button>
             <form id="rv-write" hidden>
               <p><label>Your rating
                 <select id="rv-rating"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select>
@@ -184,6 +185,7 @@
   </section>
 
   <div class="lightbox" id="lightbox"><button class="nav-arrow prev" id="lb-prev" aria-label="Previous">&#8249;</button><img alt=""><button class="nav-arrow next" id="lb-next" aria-label="Next">&#8250;</button></div>
+  <script src="../js/account.js"></script>
   <script src="store.js"></script>
 </body>
 </html>

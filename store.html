@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">  <!-- TEST PAGE: remove when the store opens -->
   <title>Store | Mylo Mane Games</title>
-  <meta name="description" content="Buy Mylo Mane Games titles DRM-free, straight from the studio.">
+  <meta name="description" content="Buy and wishlist Mylo Mane Games: DRM-free, straight from the studio.">
+  <meta property="og:title" content="Store">
+  <meta property="og:image" content="https://mylomanegames.com/img/cc-trailer-poster.jpg">
   <link rel="icon" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -19,38 +21,25 @@
       <nav>
         <a href="store.html">Store</a>
         <a class="opt" href="index.html#games">All games</a>
-        <a href="index.html#join">Newsletter</a>
       </nav>
     </div>
   </header>
-  <main>
-    <section>
-      <div class="wrap">
-        <h2>Store</h2>
-        <p class="lead">Buy our games DRM-free, straight from the studio. Checkout and downloads are handled by itch.io, and every update is free.</p>
-        <div class="store-grid">
-          <!-- One card per game. Price shows "Coming soon" until the game is on sale. -->
-          <a class="card" href="games/counter-club.html">
-            <img src="img/cc-trailer-poster.jpg" alt="">
-            <div class="in"><span class="tag">Arcade boxing</span><h3>Counter Club</h3>
-              <p>Read the tell, slip the punch, land the counter. A 22-fight career from rookie to champion.</p>
-              <div class="row"><span class="p">Coming soon</span><span class="btn primary">View</span></div></div>
-          </a>
-          <a class="card" href="#">
-            <img src="img/kb-trailer-poster.jpg" alt="">
-            <div class="in"><span class="tag">Tactics RPG</span><h3>Kindled Banner</h3>
-              <p>A tactics RPG with a storybook heart and hand-painted close-up battles.</p>
-              <div class="row"><span class="p">Coming soon</span><span class="btn ghost">View</span></div></div>
-          </a>
-          <a class="card" href="#">
-            <img src="img/hs-trailer-poster.jpg" alt="">
-            <div class="in"><span class="tag">Metroidvania</span><h3>Hollow Signal</h3>
-              <p>A plague doctor with a revolver and a lantern, deep in a drowned industrial city.</p>
-              <div class="row"><span class="p">Coming soon</span><span class="btn ghost">View</span></div></div>
-          </a>
-        </div>
-      </div>
-    </section>
+  <main class="wrap">
+    <div class="store-head">
+      <h1 style="font-size:clamp(2.8rem,7vw,4.4rem)">The store</h1>
+      <p>Every Mylo Mane game, DRM-free, straight from the studio. Tap the &#9829; on anything that's not out yet, and we'll email you the day it launches.</p>
+    </div>
+    <div class="store-grid"><div class="card"><a href="games/counter-club.html" class="card-link"><img src="img/cc/duval.jpg" alt="" loading="lazy"><div class="in"><span class="status">Coming soon</span><h3>Counter Club</h3><p>A pixel-art arcade boxing game about reading your opponent. Watch for the tell, slip the punch, and make them pay with a counter.</p></div></a><button class="heart-btn" data-wishlist="counter-club" data-off="Wishlist" data-on="On your wishlist" aria-pressed="false"><span class="heart">&#9829;</span><span class="wl-label">Wishlist</span></button></div><div class="card"><a href="games/kindled-banner.html" class="card-link"><img src="img/kb-trailer-poster.jpg?v=2" alt="" loading="lazy"><div class="in"><span class="status">Coming soon</span><h3>Kindled Banner</h3><p>A tactics RPG with a storybook heart. Raise a ragtag band of heroes, move them square by square, and watch every clash play out in a hand-painted close-up.</p></div></a><button class="heart-btn" data-wishlist="kindled-banner" data-off="Wishlist" data-on="On your wishlist" aria-pressed="false"><span class="heart">&#9829;</span><span class="wl-label">Wishlist</span></button></div><div class="card"><a href="games/hollow-signal.html" class="card-link"><img src="img/hs-trailer-poster.jpg" alt="" loading="lazy"><div class="in"><span class="status">Coming soon</span><h3>Hollow Signal</h3><p>A gothic Metroidvania set in a drowned industrial city. You&#x27;re a plague doctor with a revolver and a signal lantern.</p></div></a><button class="heart-btn" data-wishlist="hollow-signal" data-off="Wishlist" data-on="On your wishlist" aria-pressed="false"><span class="heart">&#9829;</span><span class="wl-label">Wishlist</span></button></div><div class="card"><a href="games/comic-jam.html" class="card-link"><img src="img/cj-trailer-poster.jpg?v=2" alt="" loading="lazy"><div class="in"><span class="status">Coming soon</span><h3>Comic Jam</h3><p>A party game where your phone is the controller and the TV is the comic book. Everyone secretly draws one piece of the story.</p></div></a><button class="heart-btn" data-wishlist="comic-jam" data-off="Wishlist" data-on="On your wishlist" aria-pressed="false"><span class="heart">&#9829;</span><span class="wl-label">Wishlist</span></button></div><div class="card"><a href="games/driftwake.html" class="card-link"><img src="img/dw-trailer-poster.jpg" alt="" loading="lazy"><div class="in"><span class="status">Coming soon</span><h3>Driftwake</h3><p>A colorful kart racer with a story. Silas Vane just bought the league, and his masked champion has never lost. Volt has other plans.</p></div></a><button class="heart-btn" data-wishlist="driftwake" data-off="Wishlist" data-on="On your wishlist" aria-pressed="false"><span class="heart">&#9829;</span><span class="wl-label">Wishlist</span></button></div><div class="card"><a href="games/rivet-rift.html" class="card-link"><img src="img/rr-trailer-poster.jpg" alt="" loading="lazy"><div class="in"><span class="status">Coming soon</span><h3>Rivet Rift</h3><p>A 2D platform brawler with a team twist. Push down two lanes with your bots and smash the Red Crew&#x27;s reactor before they smash yours.</p></div></a><button class="heart-btn" data-wishlist="rivet-rift" data-off="Wishlist" data-on="On your wishlist" aria-pressed="false"><span class="heart">&#9829;</span><span class="wl-label">Wishlist</span></button></div><div class="card"><a href="games/slap-happy.html" class="card-link"><img src="img/sh-trailer-poster.jpg" alt="" loading="lazy"><div class="in"><span class="status">Coming soon</span><h3>Slap Happy</h3><p>The world&#x27;s silliest combat sport. Time your swing on the meter, land the perfect slap, then stand there and take one back.</p></div></a><button class="heart-btn" data-wishlist="slap-happy" data-off="Wishlist" data-on="On your wishlist" aria-pressed="false"><span class="heart">&#9829;</span><span class="wl-label">Wishlist</span></button></div><div class="card"><a href="games/maple-hollow.html" class="card-link"><img src="img/mh-trailer-poster.jpg" alt="" loading="lazy"><div class="in"><span class="status">Coming soon</span><h3>Maple Hollow</h3><p>A small-town RPG about four kids, a lot of strange neighbors and something that happens every night at 3:33.</p></div></a><button class="heart-btn" data-wishlist="maple-hollow" data-off="Wishlist" data-on="On your wishlist" aria-pressed="false"><span class="heart">&#9829;</span><span class="wl-label">Wishlist</span></button></div><div class="card"><a href="games/counter-crypt.html" class="card-link"><img src="img/cx-trailer-poster.jpg" alt="" loading="lazy"><div class="in"><span class="status">Coming soon &middot; 18+</span><h3>Counter Crypt</h3><p>A dark dungeon crawler where every fight is a close-up duel. Dodge, block, counter and break free when they grab you.</p></div></a><button class="heart-btn" data-wishlist="counter-crypt" data-off="Wishlist" data-on="On your wishlist" aria-pressed="false"><span class="heart">&#9829;</span><span class="wl-label">Wishlist</span></button></div><div class="card"><a href="games/struggle-fighters.html" class="card-link"><img src="img/sf-1.jpg" alt="" loading="lazy"><div class="in"><span class="status">In development</span><h3>Struggle Fighters</h3><p>A 2D fighting game with 12 fighters, grabs, sweeps, specials and knockouts, built around tight one-on-one fights.</p></div></a><button class="heart-btn" data-wishlist="struggle-fighters" data-off="Wishlist" data-on="On your wishlist" aria-pressed="false"><span class="heart">&#9829;</span><span class="wl-label">Wishlist</span></button></div></div>
   </main>
+
+  <section id="join" class="join alt">
+    <div class="wrap">
+      <h2>Get the next one first</h2>
+      <p class="lead" style="margin:0 auto">One email when a new game goes on sale. No spam, ever.</p>
+      <!-- NEWSLETTER: paste the MailerLite embedded form here once Myles makes the account -->
+      <p style="margin-top:24px"><a class="btn primary" href="index.html#join">Join the email list</a></p>
+    </div>
+  </section>
+  <script src="js/account.js"></script>
 </body>
 </html>

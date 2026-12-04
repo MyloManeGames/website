@@ -1,4 +1,4 @@
-// Store page script: media carousel (gamepad/keys/swipe), itch.io buy button, verified-buyer reviews.
+// Store page script: media carousel (gamepad, keys, swipe), buy or wishlist box, verified-buyer reviews.
 (function () {
   var cfg = JSON.parse(document.getElementById('game-config').textContent);
   var $ = function (id) { return document.getElementById(id); };
@@ -97,11 +97,12 @@
     go(0);
   }
 
-  // --- buy button ---
-  // itch.io's own script opens its checkout in a pop-up on our page.
-  // The game must use "Collected by itch.io" payments so itch.io is the merchant of record.
+  // --- buy box ---
+  // On sale (itchGame filled in): itch.io's own script opens checkout in a pop-up on our page
+  // ("Collected by itch.io", so itch.io is the merchant of record). Not on sale: the Wishlist button leads.
   var buy = $('buy');
-  if (cfg.itchUser && cfg.itchGame) {
+  var onSale = !!(cfg.itchUser && cfg.itchGame);
+  if (buy && onSale) {
     var s = document.createElement('script');
     s.src = 'https://static.itch.io/api.js';
     s.onload = function () {
@@ -111,89 +112,58 @@
       } });
     };
     document.head.appendChild(s);
-  } else {
-    $('price').hidden = true;
-    buy.textContent = 'Coming soon: get notified';
-    buy.addEventListener('click', function () { location.hash = 'join'; });
-    $('buy-fine').textContent = 'Not on sale yet. Join the email list and we\'ll tell you the day it launches.';
+    var wl = $('wish'); if (wl) wl.classList.replace('primary', 'ghost');
+  } else if (buy) {
+    buy.hidden = true;
+    if ($('price')) $('price').hidden = true;
   }
 
-  // --- reviews ---
-  // Reviews live on a small Cloudflare Worker (reviews-worker/). Without it, the section shows a note only.
-  var api = cfg.reviewsApi;
+  // --- reviews (only buyers; the site server checks the purchase with itch.io) ---
+  var rv = $('reviews');
+  if (!rv) return;
+  if (!onSale) { rv.hidden = true; return; }
   var esc = function (t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; };
   var stars = function (n) { return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); };
-
   function render(data) {
     var list = data.reviews || [];
-    if (!list.length) { $('rv-list').innerHTML = '<p class="rv-note">No reviews yet. Be the first.</p>'; return; }
+    if (!list.length) { $('rv-list').innerHTML = '<p class="rv-note">No reviews yet. Bought it? Be the first.</p>'; $('rv-avg').hidden = true; return; }
     var avg = list.reduce(function (a, r) { return a + r.rating; }, 0) / list.length;
-    $('rv-avg').textContent = avg.toFixed(1);
+    $('rv-avg').hidden = false; $('rv-avg').textContent = avg.toFixed(1);
     $('rv-stars').textContent = stars(Math.round(avg));
     $('rv-count').textContent = list.length + (list.length === 1 ? ' review' : ' reviews') + ' from verified buyers';
-    $('meta-reviews').innerHTML = '<span class="stars">' + stars(Math.round(avg)) + '</span> (' + list.length + ')';
+    if ($('meta-reviews')) $('meta-reviews').innerHTML = '<span class="stars">' + stars(Math.round(avg)) + '</span> (' + list.length + ')';
     $('rv-list').innerHTML = list.map(function (r) {
       return '<div class="review"><span class="stars">' + stars(r.rating) + '</span><br><span class="who">' + esc(r.username) +
         '</span><span class="badge">Verified buyer</span><span class="when">' + new Date(r.created_at).toLocaleDateString() +
         '</span><p>' + esc(r.body) + '</p></div>';
     }).join('');
   }
-
-  if (!api) {
-    $('rv-list').innerHTML = '';
+  if (!window.MMG || !MMG.api) {
     $('rv-avg').hidden = true;
-    $('rv-count').textContent = 'Reviews open when the game goes on sale. Only people who bought it can post one.';
+    $('rv-count').textContent = 'Only people who bought the game can review it.';
     $('rv-form').hidden = true;
     return;
   }
-
-  fetch(api + '/reviews?game=' + encodeURIComponent(cfg.slug)).then(function (r) { return r.json(); }).then(render)
-    .catch(function () { $('rv-list').innerHTML = '<p class="rv-note">Reviews could not load right now.</p>'; });
-
-  // "Log in with itch.io" uses OAuth with PKCE: no secret in the page.
-  var b64url = function (buf) { return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
-  var redirect = location.origin + location.pathname;
-
-  $('rv-login').addEventListener('click', async function () {
-    var verifier = b64url(crypto.getRandomValues(new Uint8Array(32)));
-    var challenge = b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier)));
-    var state = b64url(crypto.getRandomValues(new Uint8Array(12)));
-    sessionStorage.setItem('rv_pkce', JSON.stringify({ verifier: verifier, state: state }));
-    var cfgRes = await fetch(api + '/config').then(function (r) { return r.json(); });
-    location.href = 'https://itch.io/user/oauth?client_id=' + encodeURIComponent(cfgRes.clientId) +
-      '&scope=profile%3Ame&response_type=code&redirect_uri=' + encodeURIComponent(redirect) +
-      '&code_challenge=' + challenge + '&code_challenge_method=S256&state=' + state;
-  });
-
-  var ticket = sessionStorage.getItem('rv_ticket_' + cfg.slug);
-  var q = new URLSearchParams(location.search);
-  if (q.get('code')) {
-    var saved = JSON.parse(sessionStorage.getItem('rv_pkce') || '{}');
-    history.replaceState(null, '', redirect + '#reviews');
-    if (saved.state !== q.get('state')) { $('rv-status').textContent = 'Login failed. Please try again.'; return; }
-    $('rv-status').textContent = 'Checking your purchase…';
-    fetch(api + '/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ game: cfg.slug, code: q.get('code'), verifier: saved.verifier, redirect_uri: redirect }) })
-      .then(function (r) { return r.json(); }).then(function (res) {
-        if (res.ticket) { sessionStorage.setItem('rv_ticket_' + cfg.slug, res.ticket); showForm(res.username); }
-        else $('rv-status').textContent = res.error || 'We could not find a purchase on that itch.io account.';
-      });
-  } else if (ticket) showForm();
-
-  function showForm(name) {
+  var load = function () { MMG.call('/reviews?game=' + encodeURIComponent(cfg.slug)).then(render); };
+  load();
+  $('rv-login').onclick = function () { MMG.openAuth('Sign in with the email you used to buy the game, and you can post a review.'); };
+  $('rv-link').onclick = function () { MMG.linkItch(); };
+  MMG.onChange(function (st) {
+    if (!st.user) { $('rv-login').hidden = false; $('rv-link').hidden = true; $('rv-write').hidden = true; $('rv-status').textContent = 'Bought the game? Sign in to leave a review.'; return; }
     $('rv-login').hidden = true;
-    $('rv-write').hidden = false;
-    $('rv-status').textContent = name ? 'Thanks for buying, ' + name + '! Your review shows with a Verified buyer badge.' : 'You can post or update your review.';
-  }
-
+    MMG.call('/reviews/can?game=' + encodeURIComponent(cfg.slug)).then(function (c) {
+      if (c.owned) { $('rv-write').hidden = false; $('rv-link').hidden = true; $('rv-status').textContent = 'Thanks for buying! Your review shows as ' + st.user.name + ' with a Verified buyer badge.'; }
+      else {
+        $('rv-write').hidden = true; $('rv-link').hidden = false;
+        $('rv-status').textContent = "We couldn't find a purchase for " + (c.email || 'this account') + '. Bought it with a different email or your itch.io account? Link itch.io and try again.';
+      }
+    });
+  });
   $('rv-write').addEventListener('submit', function (e) {
     e.preventDefault();
-    fetch(api + '/reviews', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ticket: sessionStorage.getItem('rv_ticket_' + cfg.slug), rating: +$('rv-rating').value, body: $('rv-text').value }) })
-      .then(function (r) { return r.json(); }).then(function (res) {
-        if (res.ok) { $('rv-status').textContent = 'Posted. Thank you!'; $('rv-write').hidden = true;
-          fetch(api + '/reviews?game=' + encodeURIComponent(cfg.slug)).then(function (r) { return r.json(); }).then(render); }
-        else $('rv-status').textContent = res.error || 'Could not post. Please try again.';
-      });
+    MMG.call('/reviews', { method: 'POST', body: { game: cfg.slug, rating: +$('rv-rating').value, body: $('rv-text').value } }).then(function (res) {
+      if (res.ok) { $('rv-status').textContent = 'Posted. Thank you!'; $('rv-write').hidden = true; load(); }
+      else $('rv-status').textContent = res.error || 'Could not post. Please try again.';
+    });
   });
 })();
